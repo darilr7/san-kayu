@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kartu Stok Kayu - SADHANA ARIFNUSA</title>
+    <style>
+        :root {
+            --primary: #26504c;
+            --primary-dark: #0a5a42;
+            --primary-light: #d1fae5;
+            --bg-color: #ececec;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text-main: #1f2937;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .font-bold {
+            font-weight: bold;
+        }
+
+        #app-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        aside {
+            width: 260px;
+            background-color: var(--primary-dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo-area {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: var(--primary-dark);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        nav {
+            flex: 1;
+            padding: 20px 10px;
+            overflow-y: auto;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            background: transparent;
+            border: none;
+            color: var(--primary-light);
+            cursor: pointer;
+            text-align: left;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .submenu {
+            padding-left: 20px;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease;
+        }
+
+        .submenu.open {
+            max-height: 400px;
+        }
+
+        .sub-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            color: #a7f3d0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 6px;
+        }
+
+        .sub-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: rgba(6, 78, 59, 0.05);
+        }
+
+        header {
+            height: 60px;
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .content-scroll {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #f9fafb;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-excel {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid var(--primary);
+            padding: 5px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th {
+            background-color: #ecfdf5;
+            color: var(--primary-dark);
+            padding: 10px 5px;
+            border: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 4px;
+            border: 1px solid #f3f4f6;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        /* Membuat scrollbar lebih minimalis & modern */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #047857;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #064e3b;
+        }
+
+        /* Mencegah user melakukan seleksi teks pada elemen UI agar terasa seperti App */
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Kecuali untuk input dan tabel agar data tetap bisa dikopi */
+        input,
+        td {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Menghaluskan transisi navigasi */
+        .nav-btn {
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-btn:hover {
+            border-left: 4px solid #a7f3d0;
+            padding-left: 20px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+</head>
+
+<body>
+    <div id="login-screen"
+        style="height: 100vh; display: flex; align-items: center; justify-content: center; 
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); 
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+        <div
+            style="background: rgba(255, 255, 255, 0.9); padding: 40px; border-radius: 20px; width: 360px; 
+            text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.4); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+
+            <div
+                style="background: var(--primary-dark); width: 60px; height: 60px; margin: 0 auto 15px; border-radius: 15px; 
+                display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; font-weight: bold;">
+                S</div>
+
+            <h2 style="color: var(--primary-dark); margin-bottom: 5px; font-weight: 800; letter-spacing: 1px;">SADHANA
+                ARIFNUSA</h2>
+            <p
+                style="font-size: 11px; color: #666; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">
+                Sistem Laporan Stok Kayu
+            </p>
+
+            <form id="login-form">
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="login-user" placeholder="Username"
+                        style="text-align: center; width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none; background: white;"
+                        required />
+                </div>
+
+                <div style="position: relative; margin-bottom: 25px;">
+                    <input type="password" id="login-pass" placeholder="Password Akses"
+                        style="text-align: center; width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none; background: white;"
+                        required />
+                    <span onclick="togglePassword('login-pass', this)"
+                        style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; user-select: none; opacity: 0.5;">
+                        👁️
+                    </span>
+                </div>
+
+                <button type="submit" class="btn-primary"
+                    style="width: 100%; padding: 14px; border-radius: 10px; background: var(--primary); color: white; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 14px; letter-spacing: 1px;">
+                    MASUK KE SISTEM
+                </button>
+            </form>
+
+            <p style="margin-top: 25px; font-size: 10px; color: #888; font-weight: 500;">© 2026 Management System v2.0
+            </p>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        <aside>
+            <div class="logo-area">
+                <div class="logo-box">S</div><span style="font-weight: bold;">Stok Kayu Sadhana</span>
+            </div>
+            <nav>
+                <button onclick="switchView('dashboard')" class="nav-btn">📊 Kartu Stok</button>
+
+                <button onclick="toggleMenu('rekap')" class="nav-btn">📈 Rekapitulasi</button>
+                <div id="rekap-submenu" class="submenu">
+                    <button onclick="switchView('rekap')" class="sub-link">• Ringkasan Saldo</button>
+                    <button onclick="switchView('rekap-rincian')" class="sub-link">• Rincian Mutasi</button>
+                </div>
+
+                <button onclick="toggleMenu('master')" class="nav-btn">📁 Master Data</button>
+                <div id="master-submenu" class="submenu">
+                    <button onclick="showMasterModal('jenis-kayu')" class="sub-link">• Master Jenis Kayu</button>
+                    <button onclick="showMasterModal('he-lotim')" class="sub-link">• Master TPK</button>
+                </div>
+
+                <button onclick="toggleMenu('pengaturan')" class="nav-btn">⚙️ Pengaturan</button>
+                <div id="pengaturan-submenu" class="submenu">
+                    <button onclick="switchView('kelola-sandi')" class="sub-link">• Kelola Akun</button>
+                    <button onclick="switchView('backup-setting')" class="sub-link">• Backup & Restore</button>
+                </div>
+            </nav>
+            <div style="padding: 20px;">
+                <button onclick="logout()"
+                    style="width:100%; background:#ef4444; color:white; border:none; padding:10px; border-radius:8px; cursor:pointer; font-weight: bold;">Keluar</button>
+            </div>
+        </aside>
+
+        <main>
+            <header>
+                <h3 id="view-title">KARTU STOK</h3>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="exportToCSV()" class="btn-excel">Download CSV</button>
+                    <button onclick="deleteSelected()" class="btn-excel">Hapus Terpilih</button>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <div id="view-dashboard">
+                    <div class="card">
+                        <h4 id="form-mode-title" style="margin-bottom: 15px">Input Mutasi</h4>
+                        <form id="stock-form" class="form-grid">
+                            <input type="hidden" id="edit-id" value="" />
+                            <div class="form-group"><label>Tanggal</label><input type="date" id="input-date" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Keterangan</label>
+                                <input type="text" id="input-ket" placeholder="BAP, LHP, atau Kirim" required />
+                            </div>
+                            <div class="form-group"><label>Jenis Kayu</label><select id="input-jenis" required></select>
+                            </div>
+                            <div class="form-group"><label>TPK</label><select id="input-he-lotim" required></select>
+                            </div>
+                            <div class="form-group"><label>Petak</label><input type="text" id="input-petak"
+                                    placeholder="Nomor Petak" /></div>
+                            <div class="form-group"><label>Masuk (M³)</label><input type="number" id="input-in"
+                                    step="0.0001" value="0" /></div>
+                            <div class="form-group"><label>Keluar (M³)</label><input type="number" id="input-out"
+                                    step="0.0001" value="0" /></div>
+                            <div style="display: flex; gap: 8px; align-items: flex-end;">
+                                <button type="submit" id="btn-submit" class="btn-primary">Simpan</button>
+                                <button type="button" id="btn-cancel-edit" class="btn-outline hidden"
+                                    onclick="cancelEdit()">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h2 style="font-size: 1.25rem; font-weight: 600;">Data Mutasi</h2>
+                        <input type="text" id="search-input" onkeyup="renderDashboardTable()" placeholder="Cari data..."
+                            style="padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; width: 200px; font-size: 0.875rem;">
+                    </div>
+                    <div class="card" style="padding:0; overflow:hidden">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="select-all" onclick="toggleSelectAll()"></th>
+                                    <th>Tanggal</th>
+                                    <th>Keterangan</th>
+                                    <th>Jenis</th>
+                                    <th>TPK</th>
+                                    <th>Petak</th>
+                                    <th>In</th>
+                                    <th>Out</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="view-rekap" class="hidden">
+                    <div class="card">
+                        <h4 style="margin-bottom: 15px">Filter Ringkasan Saldo</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Dari Bulan</label>
+                                <select id="filter-dari-bulan">
+                                    <option value="">Pilih Bulan</option>
+                                    <option value="01">Januari</option>
+                                    <option value="02">Februari</option>
+                                    <option value="03">Maret</option>
+                                    <option value="04">April</option>
+                                    <option value="05">Mei</option>
+                                    <option value="06">Juni</option>
+                                    <option value="07">Juli</option>
+                                    <option value="08">Agustus</option>
+                                    <option value="09">September</option>
+                                    <option value="10">Oktober</option>
+                                    <option value="11">November</option>
+                                    <option value="12">Desember</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Dari Tahun</label><select id="filter-dari-tahun"></select></div>
+                            <div class="form-group">
+                                <label>Sampai Bulan</label>
+                                <select id="filter-sampai-bulan">
+                                    <option value="">Pilih Bulan</option>
+                                    <option value="01">Januari</option>
+                                    <option value="02">Februari</option>
+                                    <option value="03">Maret</option>
+                                    <option value="04">April</option>
+                                    <option value="05">Mei</option>
+                                    <option value="06">Juni</option>
+                                    <option value="07">Juli</option>
+                                    <option value="08">Agustus</option>
+                                    <option value="09">September</option>
+                                    <option value="10">Oktober</option>
+                                    <option value="11">November</option>
+                                    <option value="12">Desember</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Sampai Tahun</label><select id="filter-sampai-tahun"></select></div>
+                            <div class="form-group"><label>TPK</label><select id="filter-he-lotim" onchange="updatePetakByTPK()"></select></div>
+                            <div class="form-group"><label>Jenis Kayu</label><select id="filter-jenis"></select></div>
+                            <div class="form-group"><label>Petak</label><select id="filter-petak" disabled></select></div>
+                            <div class="form-group"><label>Keterangan</label><input type="text" id="filter-ket" placeholder="Cari Ket..."></div>
+                            <div class="form-group" style="justify-content: flex-end; display: flex; flex-direction: row; gap: 1px;">
+                                <button class="btn-primary" onclick="if (!document.getElementById('filter-dari-bulan').value || !document.getElementById('filter-dari-tahun').value || !document.getElementById('filter-sampai-bulan').value || !document.getElementById('filter-sampai-tahun').value) { alert('Harap masukkan rentang bulan dan tahun lengkap sebelum menerapkan.'); return; } state.hasAppliedFilter = true; renderRekap()"
+                                    style="margin-top:75px; margin-right: 20px ; flex: 1; font-size: 12px;">Terapkan Filter</button>
+                            <button class="btn-excel" onclick="exportRekapToPDF()" style="margin-top:85px;  font-size:10px; border-radius: 25px; height:35px; width: 55px; padding-top: 5px;">📥 PDF</button>
+                            <button class="btn-excel" onclick="exportRekapToCSV()" style="margin-top:85px;  font-size:10px; border-radius: 25px; height:35px; width: 55px; padding-top: 5px;">📋 CSV</button>
+                            <button class="btn-excel" onclick="exportRekapToXLS()" style="margin-top:85px;  font-size:10px; border-radius: 25px; height:35px; width: 55px; padding-top: 5px;">📊 Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="padding:0">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jenis Kayu</th>
+                                    <th>TPK</th>
+                                    <th>Petak</th>
+                                    <th class="text-center">Saldo Awal</th>
+                                    <th class="text-center">BAP (M³)</th>
+                                    <th class="text-center">LHP (M³)</th>
+                                    <th class="text-center">Kirim (M³)</th>
+                                    <th class="text-center">Saldo BAP (M³)</th>
+                                    <th class="text-center">Saldo LHP (M³)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rekap-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                                  
+                <div id="view-rekap-rincian" class="hidden">
+                    <div class="card">
+                        <h4 style="margin-bottom: 15px">Filter Rincian Mutasi</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Dari Bulan</label>
+                                <select id="filter-rincian-bulan-dari">
+                                    <option value="">Pilih Bulan</option>
+                                    <option value="01">Januari</option>
+                                    <option value="02">Februari</option>
+                                    <option value="03">Maret</option>
+                                    <option value="04">April</option>
+                                    <option value="05">Mei</option>
+                                    <option value="06">Juni</option>
+                                    <option value="07">Juli</option>
+                                    <option value="08">Agustus</option>
+                                    <option value="09">September</option>
+                                    <option value="10">Oktober</option>
+                                    <option value="11">November</option>
+                                    <option value="12">Desember</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Dari Tahun</label><select id="filter-rincian-tahun-dari"></select></div>
+                            <div class="form-group">
+                                <label>Sampai Bulan</label>
+                                <select id="filter-rincian-bulan-sampai">
+                                    <option value="">Pilih Bulan</option>
+                                    <option value="01">Januari</option>
+                                    <option value="02">Februari</option>
+                                    <option value="03">Maret</option>
+                                    <option value="04">April</option>
+                                    <option value="05">Mei</option>
+                                    <option value="06">Juni</option>
+                                    <option value="07">Juli</option>
+                                    <option value="08">Agustus</option>
+                                    <option value="09">September</option>
+                                    <option value="10">Oktober</option>
+                                    <option value="11">November</option>
+                                    <option value="12">Desember</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Sampai Tahun</label><select id="filter-rincian-tahun-sampai"></select></div>
+                            <div class="form-group"><label>TPK</label><select id="filter-rincian-he-lotim" onchange="updateRincianPetakByTPK()"></select></div>
+                            <div class="form-group"><label>Jenis Kayu</label><select id="filter-rincian-jenis"></select></div>
+                            <div class="form-group"><label>Petak</label><select id="filter-rincian-petak" disabled></select></div>
+                            <div class="form-group"><label>Keterangan</label><input type="text" id="filter-rincian-ket" placeholder="Cari Ket..."></div>
+                            <div class="form-group" style="justify-content: flex-end; display: flex; flex-direction: row; gap: 1px;">
+                                <button class="btn-primary" onclick="if (!document.getElementById('filter-rincian-bulan-dari').value || !document.getElementById('filter-rincian-tahun-dari').value || !document.getElementById('filter-rincian-bulan-sampai').value || !document.getElementById('filter-rincian-tahun-sampai').value) { alert('Harap masukkan rentang bulan dan tahun lengkap sebelum menerapkan.'); return; } state.hasAppliedFilter = true; renderRincian()"
+                                    style="margin-top:75px; margin-right: 20px ; flex: 1; font-size: 12px;">Terapkan Filter</button>
+                                <button class="btn-excel" onclick="exportRincianToPDF()" style="margin-top:85px;  font-size:10px; border-radius: 25px; height:35px; width: 55px; padding-top: 5px;">📥 PDF</button>
+                                <button class="btn-excel" onclick="exportRincianToCSV()" style="margin-top:85px;  font-size:10px; border-radius: 25px; height:35px; width: 55px; padding-top: 5px;">📋 CSV</button>
+                                <button class="btn-excel" onclick="exportRincianToXLS()" style="margin-top:85px;  font-size:10px; border-radius: 25px; height:35px; width: 55px; padding-top: 5px;">📊 Excel</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="padding:0">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Keterangan</th>
+                                    <th>Jenis</th>
+                                    <th>TPK</th>
+                                    <th>Petak</th>
+                                    <th class="text-center">Masuk</th>
+                                    <th class="text-center">Keluar</th>
+                                    <th class="text-center">Saldo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rincian-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="view-kelola-sandi" class="hidden">
+                    <div class="card" style="max-width: 400px; margin: 20px auto;">
+                        <h4>Ubah Akun Akses</h4>
+                        <form id="form-change-pass" style="margin-top: 15px;">
+                            <div class="form-group">
+                                <label>Username Baru</label>
+                                <input type="text" id="new-user" required>
+                            </div>
+                            <div class="form-group" style="margin-top:10px">
+                                <label>Sandi Baru</label>
+                                <div style="position: relative;">
+                                    <input type="password" id="new-pass" required minlength="4"
+                                        style="width: 100%; padding-right: 40px;">
+                                    <span onclick="togglePassword('new-pass', this)"
+                                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; user-select: none;">
+                                        👁️
+                                    </span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 15px;">
+                                Simpan Perubahan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="view-backup-setting" class="hidden">
+                    <div class="card" style="max-width: 480px; margin: 20px auto; padding: 25px;">
+                        <h4 style="margin-bottom: 20px; text-align: center; font-size: 1.1rem;">Backup & Restore Data
+                        </h4>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+
+                            <button onclick="backupData()" class="btn-outline"
+                                style="padding: 12px 10px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px;">
+                                <span style="font-size: 18px;">📥</span> Download Backup
+                            </button>
+
+                            <div style="position: relative;">
+                                <input type="file" id="restore-file" accept=".json" onchange="restoreData()"
+                                    style="display: none;">
+                                <button onclick="document.getElementById('restore-file').click()" class="btn-warning"
+                                    style="width: 100%; background: #c9a712; color: white; border:none; padding: 12px 10px; border-radius: 8px; cursor:pointer; font-weight:bold; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <span style="font-size: 18px;">📤</span> Upload Restore
+                                </button>
+                            </div>
+                        </div>
+
+                        <p
+                            style="font-size: 14px; color: #666; text-align: center; margin-top: 15px; font-style: italic;">
+                            * Gunakan file format <strong>.json</strong> untuk melakukan pemulihan data.
+                        </p>
+                    </div>
+                </div>
+            </div>
+    </div>
+    </main>
+    </div>
+
+    <div id="master-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h3 id="master-title" class="text-center">Kelola Master</h3>
+            <form id="master-form" style="margin:20px 0" onsubmit="handleMasterSubmit(event)">
+                <input type="text" id="master-input" placeholder="Nama baru..." required />
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:10px">Tambahkan</button>
+            </form>
+            <div style="max-height:200px; overflow-y:auto; border:1px solid #eee;">
+                <table style="width:100%">
+                    <tbody id="master-list"></tbody>
+                </table>
+            </div>
+            <button onclick="document.getElementById('master-modal').classList.add('hidden')"
+                style="width:100%; margin-top:15px; padding:10px; border:none; cursor:pointer;">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // INISIALISASI STATE
+        let state = {
+            isLoggedIn: localStorage.getItem("sadhana_auth") === "true",
+            data: JSON.parse(localStorage.getItem("stok_offline")) || [],
+            master: JSON.parse(localStorage.getItem("master_offline")) || {
+                "jenis-kayu": [{ name: "Sengon" }],
+                "he-lotim": [{ name: "TPK Utama" }]
+            },
+            config: JSON.parse(localStorage.getItem("sadhana_config")) || { user: "admin", pass: "sadhana123" },
+            view: "dashboard",
+            tempMasterType: "",
+            hasAppliedFilter: false
+        };
+
+        // Fix Data Lama (Jika username belum ada)
+        if (!state.config.user) {
+            state.config.user = "admin";
+            localStorage.setItem("sadhana_config", JSON.stringify(state.config));
+        }
+
+        function save() {
+            localStorage.setItem("stok_offline", JSON.stringify(state.data));
+            localStorage.setItem("master_offline", JSON.stringify(state.master));
+            localStorage.setItem("sadhana_config", JSON.stringify(state.config));
+        }
+
+        // AUTH LOGIC
+        const loginForm = document.getElementById("login-form");
+        if (loginForm) {
+            loginForm.onsubmit = (e) => {
+                e.preventDefault();
+                const u = document.getElementById("login-user").value;
+                const p = document.getElementById("login-pass").value;
+                if (u === state.config.user && p === state.config.pass) {
+                    localStorage.setItem("sadhana_auth", "true");
+                    location.reload();
+                } else { alert("Username atau Sandi Salah!"); }
+            };
+        }
+        function togglePassword(inputId, iconElement) {
+            const passwordInput = document.getElementById(inputId);
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                iconElement.innerText = "👁️‍🗨️"; // Ikon mata terbuka/coret
+            } else {
+                passwordInput.type = "password";
+                iconElement.innerText = "👁️"; // Ikon mata normal
+            }
+        }
+
+        if (state.isLoggedIn) {
+            const loginScr = document.getElementById("login-screen");
+            const appCont = document.getElementById("app-container");
+            if (loginScr) loginScr.classList.add("hidden");
+            if (appCont) appCont.classList.remove("hidden");
+            renderUI();
+            initFormSubmitHandler();
+        }
+
+        function logout() { localStorage.removeItem("sadhana_auth"); location.reload(); }
+
+        // NAVIGATION LOGIC
+        function toggleMenu(id) {
+            const menu = document.getElementById(id + "-submenu");
+            if (menu) menu.classList.toggle("open");
+        }
+
+        function switchView(v) {
+            state.view = v;
+            const titles = { 'dashboard': 'KARTU STOK', 'rekap': 'RINGKASAN SALDO', 'rekap-rincian': 'RINCIAN MUTASI', 'kelola-sandi': 'KELOLA AKUN', 'backup-setting': 'BACKUP & SETTING' };
+            const titleEl = document.getElementById("view-title");
+            if (titleEl) titleEl.innerText = titles[v] || "SADHANA APP";
+
+            ['dashboard', 'rekap', 'rekap-rincian', 'kelola-sandi', 'backup-setting'].forEach(n => {
+                const el = document.getElementById('view-' + n);
+                if (el) el.classList.toggle("hidden", v !== n);
+            });
+
+            if (v === 'rekap' || v === 'rekap-rincian') {
+                state.hasAppliedFilter = false;
+            }
+
+            // Populate tahun dropdown untuk rincian mutasi
+            if (v === 'rekap-rincian') {
+                const curY = new Date().getFullYear();
+                
+                // Cari tahun minimum dan maksimum dari data
+                let minDataYear = curY;
+                let maxDataYear = curY;
+                if (state.data.length > 0) {
+                    state.data.forEach(d => {
+                        if (d.tanggal) {
+                            const dataYear = new Date(d.tanggal).getFullYear();
+                            minDataYear = Math.min(minDataYear, dataYear);
+                            maxDataYear = Math.max(maxDataYear, dataYear);
+                        }
+                    });
+                }
+                
+                // Populate tahun dari minimum tahun data hingga tahun sekarang
+                let yOptsRange = '<option value="">Pilih Tahun</option>';
+                for (let i = maxDataYear; i >= minDataYear; i--) yOptsRange += `<option value="${i}">${i}</option>`;
+                const fromTahunEl = document.getElementById('filter-rincian-tahun-dari');
+                const toTahunEl = document.getElementById('filter-rincian-tahun-sampai');
+                if (fromTahunEl) fromTahunEl.innerHTML = yOptsRange;
+                if (toTahunEl) toTahunEl.innerHTML = yOptsRange;
+            }
+
+            // Tampilkan data di kartu stok ketika view dashboard dibuka
+            if (v === 'dashboard') {
+                renderDashboardTable();
+                initFormSubmitHandler();
+            }
+        }
+
+        // MASTER LOGIC
+        function showMasterModal(type) {
+            state.tempMasterType = type;
+            const titles = { "jenis-kayu": "Master Jenis Kayu", "he-lotim": "Master TPK" };
+            document.getElementById("master-title").innerText = titles[type];
+            document.getElementById("master-modal").classList.remove("hidden");
+            renderMasterList();
+        }
+
+        function handleMasterSubmit(e) {
+            e.preventDefault();
+            const val = document.getElementById("master-input").value.trim();
+            const type = state.tempMasterType;
+            if (val && type) {
+                if (!state.master[type]) state.master[type] = [];
+                state.master[type].push({ name: val });
+                save(); renderMasterList(); renderUI();
+                document.getElementById("master-input").value = "";
+            }
+        }
+
+        function renderMasterList() {
+            const list = document.getElementById("master-list");
+            const items = state.master[state.tempMasterType] || [];
+            list.innerHTML = items.map((m, i) => `
+                <tr>
+                    <td style="padding:10px">${m.name}</td>
+                    <td style="width:40px"><button onclick="deleteMasterItem(${i})" style="color:red; border:none; background:none; cursor:pointer">🗑️</button></td>
+                </tr>`).join('');
+        }
+
+        function deleteMasterItem(idx) {
+            if (confirm("Hapus master ini?")) {
+                state.master[state.tempMasterType].splice(idx, 1);
+                save(); renderMasterList(); renderUI();
+            }
+        }
+
+        // SANDI & USER LOGIC
+        const changePassForm = document.getElementById("form-change-pass");
+        if (changePassForm) {
+            changePassForm.onsubmit = (e) => {
+                e.preventDefault();
+                const newU = document.getElementById("new-user").value;
+                const newP = document.getElementById("new-pass").value;
+                if (confirm("Yakin ubah data login?")) {
+                    state.config.user = newU;
+                    state.config.pass = newP;
+                    save();
+                    alert("Data berhasil diubah!");
+                    document.getElementById("new-user").value = "";
+                    document.getElementById("new-pass").value = "";
+                }
+            };
+        }
+
+        // MUTASI CRUD
+        // Fungsi untuk mendapatkan ID berikutnya
+        function getNextId() {
+            if (state.data.length === 0) return 1;
+            const maxId = Math.max(...state.data.map(d => parseInt(d.id) || 0));
+            return maxId + 1;
+        }
+
+        function initFormSubmitHandler() {
+            const form = document.getElementById("stock-form");
+            if (!form) {
+                console.error("Form stock-form tidak ditemukan!");
+                return;
+            }
+            
+            form.onsubmit = (e) => {
+                e.preventDefault();
+                try {
+                    const id = document.getElementById("edit-id").value;
+                    const tanggal = document.getElementById("input-date").value;
+                    const ket = document.getElementById("input-ket").value;
+                    const jenis = document.getElementById("input-jenis").value;
+                    const he_lotim = document.getElementById("input-he-lotim").value;
+
+                    // Validasi field yang wajib diisi
+                    if (!tanggal || !ket || !jenis || !he_lotim) {
+                        alert("Semua field harus diisi!");
+                        console.log("Validasi gagal - Tanggal:", tanggal, "Ket:", ket, "Jenis:", jenis, "TPK:", he_lotim);
+                        return;
+                    }
+
+                    const item = {
+                        id: id ? parseInt(id) : getNextId(),
+                        tanggal: tanggal,
+                        ket: ket,
+                        jenis: jenis,
+                        he_lotim: he_lotim,
+                        petak: document.getElementById("input-petak").value || "-",
+                        p: parseFloat(document.getElementById("input-in").value) || 0,
+                        m: parseFloat(document.getElementById("input-out").value) || 0
+                    };
+                    
+                    if (id) {
+                        const idx = state.data.findIndex(d => d.id === parseInt(id));
+                        if (idx !== -1) state.data[idx] = item;
+                        cancelEdit();
+                    } else { 
+                        state.data.push(item); 
+                    }
+                    save(); 
+                    renderUI(); 
+                    form.reset();
+                    alert("Data berhasil disimpan!");
+                    console.log("Data disimpan:", item);
+                } catch (error) {
+                    console.error("Error saat submit form:", error);
+                    alert("Terjadi kesalahan saat menyimpan data: " + error.message);
+                }
+            };
+        }
+        
+        // Panggil function setelah page load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initFormSubmitHandler);
+        } else {
+            initFormSubmitHandler();
+        }
+
+        function editItem(id) {
+            const item = state.data.find(d => d.id === id);
+            document.getElementById("edit-id").value = item.id;
+            document.getElementById("input-date").value = item.tanggal;
+            document.getElementById("input-ket").value = item.ket;
+            document.getElementById("input-jenis").value = item.jenis;
+            document.getElementById("input-he-lotim").value = item.he_lotim;
+            document.getElementById("input-petak").value = item.petak;
+            document.getElementById("input-in").value = item.p;
+            document.getElementById("input-out").value = item.m;
+            document.getElementById("btn-submit").innerText = "Update";
+            document.getElementById("btn-cancel-edit").classList.remove("hidden");
+            window.scrollTo(0, 0);
+        }
+
+        function cancelEdit() {
+            document.getElementById("edit-id").value = "";
+            document.getElementById("btn-submit").innerText = "Simpan";
+            document.getElementById("btn-cancel-edit").classList.add("hidden");
+            document.getElementById("stock-form").reset();
+        }
+
+        function deleteItem(id) { if (confirm("Hapus data?")) { state.data = state.data.filter(d => d.id !== id); save(); renderUI(); } }
+
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('select-all');
+            const checkboxes = document.querySelectorAll('.data-checkbox');
+            checkboxes.forEach(cb => cb.checked = selectAll.checked);
+        }
+
+        function deleteSelected() {
+            const checkboxes = document.querySelectorAll('.data-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('Pilih data yang ingin dihapus.');
+                return;
+            }
+            if (confirm(`Hapus ${checkboxes.length} data terpilih?`)) {
+                const ids = Array.from(checkboxes).map(cb => parseInt(cb.dataset.id));
+                state.data = state.data.filter(d => !ids.includes(d.id));
+                save();
+                renderUI();
+            }
+        }
+
+        // RENDER UI & TABLES
+        function renderUI() {
+            try {
+                // Cek apakah elemen ada sebelum mengakses
+                const inputJenis = document.getElementById('input-jenis');
+                const inputHeLotim = document.getElementById('input-he-lotim');
+                
+                if (!inputJenis || !inputHeLotim) {
+                    console.warn("Elemen input form belum dimuat. Menunggu...");
+                    return;
+                }
+                
+                const jOpts = '<option value="">Semua Jenis</option>' + state.master["jenis-kayu"].map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+                const hOpts = '<option value="">Semua TPK</option>' + state.master["he-lotim"].map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+                const uniquePetaks = [...new Set(state.data.map(d => d.petak))].filter(p => p && p !== "-").sort();
+                const pOpts = '<option value="">Semua Petak</option>' + uniquePetaks.map(p => `<option value="${p}">${p}</option>`).join('');
+                const pOptsDisabled = '<option value="">-- Pilih TPK terlebih dahulu --</option>';
+
+                // Untuk input form
+                const jOptsInput = '<option value="">-- Pilih Jenis --</option>' + state.master["jenis-kayu"].map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+                const hOptsInput = '<option value="">-- Pilih TPK --</option>' + state.master["he-lotim"].map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+                
+                inputJenis.innerHTML = jOptsInput;
+                inputHeLotim.innerHTML = hOptsInput;
+                
+                const filterJenis = document.getElementById('filter-jenis');
+                const filterHeLotim = document.getElementById('filter-he-lotim');
+                const filterPetak = document.getElementById('filter-petak');
+                
+                if (filterJenis) filterJenis.innerHTML = jOpts;
+                if (filterHeLotim) filterHeLotim.innerHTML = hOpts;
+                if (filterPetak) {
+                    filterPetak.innerHTML = pOptsDisabled;
+                    filterPetak.disabled = true;
+                }
+                
+                const filterRincianJenis = document.getElementById('filter-rincian-jenis');
+                const filterRincianHeLotim = document.getElementById('filter-rincian-he-lotim');
+                const filterRincianPetak = document.getElementById('filter-rincian-petak');
+                
+                if (filterRincianJenis) filterRincianJenis.innerHTML = jOpts;
+                if (filterRincianHeLotim) filterRincianHeLotim.innerHTML = hOpts;
+                if (filterRincianPetak) {
+                    filterRincianPetak.innerHTML = pOptsDisabled;
+                    filterRincianPetak.disabled = true;
+                }
+
+                const curY = new Date().getFullYear();
+                
+                // Cari tahun minimum dan maksimum dari data
+                let minDataYear = curY;
+                let maxDataYear = curY;
+                if (state.data.length > 0) {
+                    state.data.forEach(d => {
+                        if (d.tanggal) {
+                            const dataYear = new Date(d.tanggal).getFullYear();
+                            minDataYear = Math.min(minDataYear, dataYear);
+                            maxDataYear = Math.max(maxDataYear, dataYear);
+                        }
+                    });
+                }
+                
+                // Populate tahun dari minimum tahun data hingga tahun sekarang
+                let yOpts = '<option value="">Semua Tahun</option>';
+                for (let i = maxDataYear; i >= minDataYear; i--) yOpts += `<option value="${i}">${i}</option>`;
+                let yOptsRange = '<option value="">Pilih Tahun</option>';
+                for (let i = maxDataYear; i >= minDataYear; i--) yOptsRange += `<option value="${i}">${i}</option>`;
+                
+                const filterDariTahun = document.getElementById('filter-dari-tahun');
+                const filterSampaiTahun = document.getElementById('filter-sampai-tahun');
+                const filterRincianTahun = document.getElementById('filter-rincian-tahun');
+                const filterRincianTahunDari = document.getElementById('filter-rincian-tahun-dari');
+                const filterRincianTahunSampai = document.getElementById('filter-rincian-tahun-sampai');
+                
+                if (filterDariTahun) filterDariTahun.innerHTML = yOptsRange;
+                if (filterSampaiTahun) filterSampaiTahun.innerHTML = yOptsRange;
+                if (filterRincianTahun) filterRincianTahun.innerHTML = yOpts;
+                if (filterRincianTahunDari) filterRincianTahunDari.innerHTML = yOptsRange;
+                if (filterRincianTahunSampai) filterRincianTahunSampai.innerHTML = yOptsRange;
+
+                renderDashboardTable();
+            } catch (error) {
+                console.error("Error dalam renderUI:", error);
+            }
+        }
+
+        // Function untuk update petak berdasarkan TPK pada menu Rekap
+        function updatePetakByTPK() {
+            try {
+                const filterHeLotim = document.getElementById('filter-he-lotim');
+                const petakDropdown = document.getElementById('filter-petak');
+                
+                if (!filterHeLotim || !petakDropdown) return;
+                
+                const selectedTPK = filterHeLotim.value;
+                const tpkPrefixes = {
+                    'Mangkung': 'MN',
+                    'Plambek': 'PB',
+                    'Tibu Borok': 'TB',
+                    'Sengkurik': 'SK',
+                    'Bagek Manis': 'BM'
+                };
+                
+                // Jika TPK tidak dipilih, disable dropdown petak dan tampilkan pesan
+                if (!selectedTPK) {
+                    petakDropdown.innerHTML = '<option value="">-- Pilih TPK terlebih dahulu --</option>';
+                    petakDropdown.disabled = true;
+                    petakDropdown.value = '';
+                    return;
+                }
+                
+                // Enable dropdown petak jika TPK sudah dipilih
+                petakDropdown.disabled = false;
+                
+                const prefix = tpkPrefixes[selectedTPK] || null;
+                const uniquePetaks = [...new Set(state.data.map(d => d.petak))].filter(p => p && p !== "-").sort();
+                
+                let filteredPetaks = uniquePetaks;
+                if (prefix) {
+                    filteredPetaks = uniquePetaks.filter(p => p.startsWith(prefix));
+                }
+                
+                // Reset pilihan petak ketika TPK berubah
+                petakDropdown.value = '';
+                const pOpts = '<option value="">Semua Petak</option>' + filteredPetaks.map(p => `<option value="${p}">${p}</option>`).join('');
+                petakDropdown.innerHTML = pOpts;
+            } catch (error) {
+                console.error('Error in updatePetakByTPK:', error);
+            }
+        }
+
+        // Function untuk update petak berdasarkan TPK pada menu Rincian
+        function updateRincianPetakByTPK() {
+            try {
+                const filterRincianHeLotim = document.getElementById('filter-rincian-he-lotim');
+                const petakDropdown = document.getElementById('filter-rincian-petak');
+                
+                if (!filterRincianHeLotim || !petakDropdown) return;
+                
+                const selectedTPK = filterRincianHeLotim.value;
+                const tpkPrefixes = {
+                    'Mangkung': 'MN',
+                    'Plambek': 'PB',
+                    'Tibu Borok': 'TB',
+                    'Sengkurik': 'SK',
+                    'Bagek Manis': 'BM'
+                };
+                
+                // Jika TPK tidak dipilih, disable dropdown petak dan tampilkan pesan
+                if (!selectedTPK) {
+                    petakDropdown.innerHTML = '<option value="">-- Pilih TPK terlebih dahulu --</option>';
+                    petakDropdown.disabled = true;
+                    petakDropdown.value = '';
+                    return;
+                }
+                
+                // Enable dropdown petak jika TPK sudah dipilih
+                petakDropdown.disabled = false;
+                
+                const prefix = tpkPrefixes[selectedTPK] || null;
+                const uniquePetaks = [...new Set(state.data.map(d => d.petak))].filter(p => p && p !== "-").sort();
+                
+                let filteredPetaks = uniquePetaks;
+                if (prefix) {
+                    filteredPetaks = uniquePetaks.filter(p => p.startsWith(prefix));
+                }
+                
+                // Reset pilihan petak ketika TPK berubah
+                petakDropdown.value = '';
+                const pOpts = '<option value="">Semua Petak</option>' + filteredPetaks.map(p => `<option value="${p}">${p}</option>`).join('');
+                petakDropdown.innerHTML = pOpts;
+            } catch (error) {
+                console.error('Error in updateRincianPetakByTPK:', error);
+            }
+        }
+
+        function renderDashboardTable() {
+            const body = document.getElementById("table-body");
+            const searchTerm = document.getElementById("search-input") ? document.getElementById("search-input").value.toLowerCase() : "";
+
+            if (!body) return;
+
+            // Sort data berdasarkan tanggal terbaru
+            let filteredData = [...state.data].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+            // Logika Pencarian - hanya filter jika ada search term
+            if (searchTerm) {
+                filteredData = filteredData.filter(d =>
+                    (d.tanggal && d.tanggal.toLowerCase().includes(searchTerm)) ||
+                    (d.ket && d.ket.toLowerCase().includes(searchTerm)) ||
+                    (d.jenis && d.jenis.toLowerCase().includes(searchTerm)) ||
+                    (d.he_lotim && d.he_lotim.toLowerCase().includes(searchTerm)) ||
+                    (d.petak && d.petak.toLowerCase().includes(searchTerm))
+                );
+                
+                if (filteredData.length === 0) {
+                    body.innerHTML = `<tr><td colspan="9" class="text-center" style="padding: 20px; color: #666;">Data tidak ditemukan</td></tr>`;
+                    return;
+                }
+            } else if (filteredData.length === 0) {
+                body.innerHTML = `<tr><td colspan="9" class="text-center" style="padding: 20px; color: #999;">Belum ada data. Silakan tambahkan data baru.</td></tr>`;
+                return;
+            }
+
+            body.innerHTML = filteredData.map(d => {
+                const masuk = typeof d.p === 'number' ? d.p : parseFloat(d.p || 0);
+                const keluar = typeof d.m === 'number' ? d.m : parseFloat(d.m || 0);
+
+                return `
+            <tr>
+                <td><input type="checkbox" class="data-checkbox" data-id="${d.id}"></td>
+                <td>${d.tanggal || '-'}</td>
+                <td>${d.ket || '-'}</td>
+                <td>${d.jenis || '-'}</td>
+                <td>${d.he_lotim || '-'}</td>
+                <td>${d.petak || '-'}</td>
+                <td class="text-right">${masuk.toFixed(2)}</td>
+                <td class="text-right">${keluar.toFixed(2)}</td>
+                <td class="text-center">
+                    <div style="display: flex; gap: 10px; justify-content: center;">
+                        <button onclick="editItem(${d.id})" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;" title="Edit">📝</button>
+                        <button onclick="deleteItem(${d.id})" style="border:none; background:none; cursor:pointer; font-size: 1.1rem;" title="Hapus">🗑️</button>
+                    </div>
+                </td>
+            </tr>`;
+            }).join('');
+        }
+
+        // Helper untuk memproses data rekap (filter + grouping)
+        function getProcessedRekapData() {
+            const fDariB = document.getElementById("filter-dari-bulan").value;
+            const fDariT = document.getElementById("filter-dari-tahun").value;
+            const fSampaiB = document.getElementById("filter-sampai-bulan").value;
+            const fSampaiT = document.getElementById("filter-sampai-tahun").value;
+            const fH = document.getElementById("filter-he-lotim").value;
+            const fJ = document.getElementById("filter-jenis").value;
+            const fP = document.getElementById("filter-petak").value;
+            const fK = document.getElementById("filter-ket").value.toLowerCase();
+
+            if (!state.hasAppliedFilter) return null;
+
+            const grouped = {};
+            const sorted = [...state.data].sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
+            
+            // Inisialisasi variabel Grand Total
+            let totalSAwalLHP = 0;
+            let totalBapBerjalan = 0;
+            let totalLhpBerjalan = 0;
+            let totalKirimBerjalan = 0;
+            let totalGrandBAP = 0;
+            let totalGrandLHP = 0;
+
+            const startDate = new Date(fDariT, fDariB - 1, 1);
+            const endDate = new Date(fSampaiT, fSampaiB, 0);
+
+            sorted.forEach(d => {
+                const dataDate = new Date(d.tanggal);
+                if (dataDate > endDate) return; // skip data after end
+
+                if (fH && d.he_lotim !== fH) return;
+                if (fJ && d.jenis !== fJ) return;
+                if (fP && d.petak !== fP) return;
+            if (fK) {
+                const searchTerms = fK.split(',').map(t => t.trim()).filter(t => t);
+                const match = searchTerms.some(term => d.ket.toLowerCase().includes(term));
+                if (!match) return;
+            }
+
+                const masuk = parseFloat(d.p || 0);
+                const keluar = parseFloat(d.m || 0);
+                const ket = d.ket.toUpperCase();
+
+                let isBefore = false;
+                let isCurrent = false;
+                if (dataDate < startDate) {
+                    isBefore = true;
+                } else if (dataDate <= endDate) {
+                    isCurrent = true;
+                }
+
+                const key = `${d.jenis}|${d.he_lotim}|${d.petak}`;
+                if (!grouped[key]) {
+                    grouped[key] = { sAwalLHP: 0, sAwalBAP: 0, bapBerjalan: 0, lhpBerjalan: 0, kirimBerjalan: 0 };
+                }
+
+                if (isBefore) {
+                    if (ket.includes("SALDO AWAL")) {
+                        grouped[key].sAwalLHP += masuk;
+                    } else if (ket.includes("LHP")) {
+                        grouped[key].sAwalBAP -= masuk;
+                        grouped[key].sAwalLHP += masuk;
+                    } else if (ket.includes("BAP")) {
+                        grouped[key].sAwalBAP += masuk;
+                    } else if (ket.includes("KIRIM")) {
+                        grouped[key].sAwalLHP -= keluar;
+                    }
+                }
+                else if (isCurrent) {
+                    if (ket.includes("SALDO AWAL")) {
+                        grouped[key].sAwalLHP += masuk;
+                    } else if (ket.includes("LHP")) {
+                        grouped[key].lhpBerjalan += masuk;
+                    } else if (ket.includes("BAP")) {
+                        grouped[key].bapBerjalan += masuk;
+                    } else if (ket.includes("KIRIM")) {
+                        grouped[key].kirimBerjalan += keluar;
+                    }
+                }
+            });
+
+            const rows = [];
+            Object.entries(grouped).forEach(([key, v]) => {
+                const [jen, tpk, pet] = key.split("|");
+                const sBAP = (v.sAwalBAP + v.bapBerjalan) - v.lhpBerjalan;
+                const sLHP = (v.sAwalLHP + v.lhpBerjalan) - v.kirimBerjalan;
+
+                // Akumulasi ke Grand Total
+                totalSAwalLHP += v.sAwalLHP;
+                totalBapBerjalan += v.bapBerjalan;
+                totalLhpBerjalan += v.lhpBerjalan;
+                totalKirimBerjalan += v.kirimBerjalan;
+                totalGrandBAP += sBAP;
+                totalGrandLHP += sLHP;
+
+                if (v.sAwalLHP !== 0 || v.bapBerjalan !== 0 || v.lhpBerjalan !== 0 || v.kirimBerjalan !== 0 || sBAP !== 0 || sLHP !== 0) {
+                    rows.push({
+                        jenis: jen, tpk, petak: pet,
+                        sAwalLHP: v.sAwalLHP,
+                        bapBerjalan: v.bapBerjalan,
+                        lhpBerjalan: v.lhpBerjalan,
+                        kirimBerjalan: v.kirimBerjalan,
+                        sBAP, sLHP
+                    });
+                }
+            });
+
+            return {
+                rows,
+                totals: {
+                    totalSAwalLHP, totalBapBerjalan, totalLhpBerjalan, totalKirimBerjalan, totalGrandBAP, totalGrandLHP
+                },
+                fDariB, fDariT, fSampaiB, fSampaiT
+            };
+        }
+
+        function renderRekap() {
+            const body = document.getElementById("rekap-table-body");
+            if (!body) return;
+
+            if (!state.hasAppliedFilter) {
+                body.innerHTML = '<tr><td colspan="9" class="text-center" style="padding: 20px; color: #666;">Silakan terapkan filter untuk menampilkan data</td></tr>';
+                return;
+            }
+
+            const processed = getProcessedRekapData();
+            if (!processed) return;
+
+            const { rows, totals } = processed;
+            body.innerHTML = "";
+
+            rows.forEach(r => {
+                const bapColor = r.sBAP < 0 ? "color: #ef4444; font-weight: bold;" : "color: #047857;";
+                body.innerHTML += `
+                <tr>
+                    <td>${r.jenis}</td>
+                    <td>${r.tpk}</td>
+                    <td>${r.petak}</td>
+                    <td class="text-right">${r.sAwalLHP.toFixed(2)}</td>
+                    <td class="text-right">${r.bapBerjalan.toFixed(2)}</td>
+                    <td class="text-right">${r.lhpBerjalan.toFixed(2)}</td>
+                    <td class="text-right">${r.kirimBerjalan.toFixed(2)}</td>
+                    <td class="text-right" style="${bapColor}">${r.sBAP.toFixed(2)}</td>
+                    <td class="text-right font-bold" style="color: #064e3b;">${r.sLHP.toFixed(2)}</td>
+                </tr>`;
+            });
+
+            // Tambahkan Baris Grand Total di akhir tabel
+            const totalBapColor = totals.totalGrandBAP < 0 ? "color: #ef4444;" : "color: #047857;";
+            body.innerHTML += `
+            <tr style="background-color: #f3f4f6; font-weight: bold; border-top: 2px solid #374151;">
+                <td colspan="3" class="text-center">GRAND TOTAL</td>
+                <td class="text-right">${totals.totalSAwalLHP.toFixed(2)}</td>
+                <td class="text-right">${totals.totalBapBerjalan.toFixed(2)}</td>
+                <td class="text-right">${totals.totalLhpBerjalan.toFixed(2)}</td>
+                <td class="text-right">${totals.totalKirimBerjalan.toFixed(2)}</td>
+                <td class="text-right" style="${totalBapColor}">${totals.totalGrandBAP.toFixed(2)}</td>
+                <td class="text-right" style="color: #064e3b;">${totals.totalGrandLHP.toFixed(2)}</td>
+            </tr>`;
+        }
+
+        // Helper untuk memproses data rincian (filter + hitung saldo awal)
+        function getProcessedRincianData() {
+            const fBFrom = document.getElementById("filter-rincian-bulan-dari").value;
+            const fTFrom = document.getElementById("filter-rincian-tahun-dari").value;
+            const fBTo = document.getElementById("filter-rincian-bulan-sampai").value;
+            const fTTo = document.getElementById("filter-rincian-tahun-sampai").value;
+            const fH = document.getElementById("filter-rincian-he-lotim").value;
+            const fJ = document.getElementById("filter-rincian-jenis").value;
+            const fP = document.getElementById("filter-rincian-petak").value;
+            const fKet = document.getElementById("filter-rincian-ket").value.toLowerCase();
+
+            if (!state.hasAppliedFilter) return null;
+
+            // Prepare Date Integers
+            const fTFromNum = parseInt(fTFrom);
+            const fBFromNum = parseInt(fBFrom);
+            const fTToNum = parseInt(fTTo);
+            const fBToNum = parseInt(fBTo);
+            const fromDateVal = fTFromNum * 100 + fBFromNum;
+            const toDateVal = fTToNum * 100 + fBToNum;
+
+            // 1. Calculate Opening Balance (Saldo Awal)
+            let saldoAwal = 0;
+            state.data.forEach(d => {
+                const [y, m] = d.tanggal.split("-");
+                const dVal = parseInt(y) * 100 + parseInt(m);
+                
+                // Strict less than start date
+                if (dVal < fromDateVal) {
+                    // Apply Structural Filters
+                    if (fH && d.he_lotim !== fH) return;
+                    if (fJ && d.jenis !== fJ) return;
+                    if (fP && d.petak !== fP) return;
+                    
+                    const valP = parseFloat(d.p || 0);
+                    const valM = parseFloat(d.m || 0);
+                    const ket = d.ket.toUpperCase();
+                    
+                    // Logic Saldo Fisik: Saldo Awal + LHP - Kirim
+                    if (ket.includes("SALDO AWAL") || ket.includes("LHP")) {
+                        saldoAwal += valP;
+                    } else if (ket.includes("KIRIM")) {
+                        saldoAwal -= valM;
+                    }
+                }
+            });
+
+            // 2. Filter Current Period Data
+            let filtered = state.data.filter(d => {
+                const [y, m] = d.tanggal.split("-");
+                const dVal = parseInt(y) * 100 + parseInt(m);
+                
+                if (dVal < fromDateVal || dVal > toDateVal) return false;
+                
+                if (fH && d.he_lotim !== fH) return false;
+                if (fJ && d.jenis !== fJ) return false;
+                if (fP && d.petak !== fP) return false;
+                if (fKet) {
+                    const searchTerms = fKet.split(',').map(t => t.trim()).filter(t => t);
+                    const match = searchTerms.some(term => d.ket.toLowerCase().includes(term));
+                    if (!match) return false;
+                }
+
+                return true;
+            }).sort((a, b) => {
+                const dateA = new Date(a.tanggal);
+                const dateB = new Date(b.tanggal);
+                if (dateA.getTime() !== dateB.getTime()) return dateA - dateB;
+                
+                // Priority: SALDO AWAL > LHP > BAP > KIRIM
+                const typePriority = (k) => {
+                    const ku = k.toUpperCase();
+                    if (ku.includes("SALDO AWAL")) return 0;
+                    if (ku.includes("LHP")) return 1;
+                    if (ku.includes("BAP")) return 2;
+                    if (ku.includes("KIRIM")) return 3;
+                    return 4;
+                };
+                
+                const pA = typePriority(a.ket);
+                const pB = typePriority(b.ket);
+                
+                if (pA !== pB) return pA - pB;
+                return a.id - b.id;
+            });
+
+            return { filtered, saldoAwal, fTFrom, fBFrom, fTTo, fBTo };
+        }
+
+        function renderRincian() {
+            const body = document.getElementById("rincian-table-body");
+            if (!body) return;
+
+            if (!state.hasAppliedFilter) {
+                body.innerHTML = '<tr><td colspan="8" class="text-center" style="padding: 20px; color: #666;">Silakan terapkan filter untuk menampilkan data</td></tr>';
+                return;
+            }
+
+            const processed = getProcessedRincianData();
+            if (!processed) return;
+
+            const { filtered, saldoAwal } = processed;
+            let runningSaldo = saldoAwal;
+            let totalMasukFisik = 0;
+            let totalKeluarFisik = 0;
+            let totalDokumenLHP = 0; 
+            let totalDokumenBAP = 0; 
+            let totalKirim = 0; 
+            let htmlContent = "";
+
+            // Baris Saldo Awal
+            htmlContent += `
+                <tr style="background-color: #f3f4f6; font-style: italic;">
+                    <td colspan="5" class="text-center">SALDO AWAL (Sampai Periode Sebelumnya)</td>
+                    <td class="text-right">-</td>
+                    <td class="text-right">-</td>
+                    <td class="text-right font-bold">${saldoAwal.toFixed(2)}</td>
+                </tr>
+            `;
+
+            filtered.forEach(d => {
+                const valP = parseFloat(d.p || 0);
+                const valM = parseFloat(d.m || 0);
+                const ket = d.ket.toUpperCase();
+
+                let mskTampil = 0;
+                let klrTampil = 0;
+                let mskHitung = 0;
+                let klrHitung = 0;
+
+                if (ket.includes("SALDO AWAL")) {
+                    mskTampil = valP;
+                    klrTampil = 0;
+                    mskHitung = valP;
+                    klrHitung = 0;
+                }
+                else if (ket.includes("BAP")) {
+                    mskTampil = valP;
+                    klrTampil = 0;
+                    mskHitung = 0;
+                    klrHitung = 0;
+                    totalDokumenBAP += valP;
+                }
+                else if (ket.includes("KIRIM")) {
+                    mskTampil = 0;
+                    klrTampil = valM;
+                    mskHitung = 0;
+                    klrHitung = valM;
+                    totalKirim += valM;
+                }
+                else if (ket.includes("LHP")) {
+                    mskTampil = valP;
+                    klrTampil = 0;
+                    mskHitung = valP;
+                    klrHitung = 0;
+                    totalDokumenLHP += valP;
+                }
+                else {
+                    mskTampil = valP;
+                    klrTampil = valM;
+                    mskHitung = 0;
+                    klrHitung = 0;
+                }
+
+                runningSaldo += (mskHitung - klrHitung);
+                totalMasukFisik += mskHitung;
+                totalKeluarFisik += klrHitung;
+
+                const rowStyle = (ket.includes('LHP') && !ket.includes('SALDO AWAL'))
+                    ? 'background-color: #f9fafb; color: #6b7280;'
+                    : '';
+
+                htmlContent += `
+            <tr style="${rowStyle}">
+                <td>${d.tanggal}</td>
+                <td>${d.ket} ${(ket.includes('LHP') && !ket.includes('SALDO AWAL')) ? '<small>(Adm)</small>' : ''}</td>
+                <td>${d.jenis}</td>
+                <td>${d.he_lotim}</td>
+                <td>${d.petak}</td>
+                <td class="text-right">${mskTampil.toFixed(2)}</td>
+                <td class="text-right">${klrTampil.toFixed(2)}</td>
+                <td class="text-right font-bold">${runningSaldo.toFixed(2)}</td>
+            </tr>`;
+            });
+
+            // 3. Grand Total Berjenjang
+            if (filtered.length > 0 || saldoAwal !== 0) {
+                // Jika sedang memfilter LHP, tampilkan baris total dokumen LHP
+                if (totalDokumenLHP > 0) {
+                    htmlContent += `
+                <tr style="background-color: #ecfdf5; font-weight: bold; color: #047857;">
+                    <td colspan="5" class="text-center">TOTAL DOKUMEN LHP (ADMINISTRATIF)</td>
+                    <td class="text-right">${totalDokumenLHP.toFixed(2)}</td>
+                    <td class="text-right">0.0000</td>
+                    <td class="text-right">-</td>
+                </tr>`;
+                }
+
+                // Jika ada BAP, tampilkan baris total dokumen BAP
+                if (totalDokumenBAP > 0) {
+                    htmlContent += `
+                <tr style="background-color: #fef3c7; font-weight: bold; color: #92400e;">
+                    <td colspan="5" class="text-center">TOTAL DOKUMEN BAP (ADMINISTRATIF)</td>
+                    <td class="text-right">${totalDokumenBAP.toFixed(2)}</td>
+                    <td class="text-right">0.0000</td>
+                    <td class="text-right">-</td>
+                </tr>`;
+                }
+
+                // Total KIRIM
+                if (totalKirim > 0) {
+                    htmlContent += `
+                <tr style="background-color: #fef2f2; font-weight: bold; color: #dc2626;">
+                    <td colspan="5" class="text-center">TOTAL KIRIM</td>
+                    <td class="text-right">-</td>
+                    <td class="text-right">${totalKirim.toFixed(2)}</td>
+                    <td class="text-right">-</td>
+                </tr>`;
+                }
+
+                // Grand Total Fisik Utama
+                htmlContent += `
+            <tr style="background-color: #f3f4f6; font-weight: bold; border-top: 2px solid #374151;">
+                <td colspan="5" class="text-center">GRAND TOTAL MUTASI FISIK</td>
+                <td class="text-right">${totalMasukFisik.toFixed(2)}</td>
+                <td class="text-right">${totalKeluarFisik.toFixed(2)}</td>
+                <td class="text-right">${runningSaldo.toFixed(2)}</td>
+            </tr>`;
+            }
+
+            body.innerHTML = htmlContent;
+        }
+
+// BACKUP & EXPORT
+       function backupData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
+            const a = document.createElement('a');
+            a.setAttribute("href", dataStr);
+            a.setAttribute("download", "BACKUP_SADHANA_" + new Date().toISOString().slice(0, 10) + ".json");
+            a.click();
+        }
+
+        function restoreData() {
+            const fileInput = document.getElementById("restore-file");
+            const file = fileInput.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    state = imported;
+                    state.isLoggedIn = false;
+                    save();
+                    alert("Restore berhasil! Silakan login kembali.");
+                    location.reload();
+                } catch (err) {
+                    alert("File tidak valid.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function exportToCSV() {
+            let csv = ["Tanggal,Keterangan,Jenis Kayu,TPK,Petak,Masuk,Keluar"];
+            const rows = document.querySelectorAll('#table-body tr');
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 8) {
+                    const tanggal = cells[1].textContent;
+                    const ket = cells[2].textContent;
+                    const jenis = cells[3].textContent;
+                    const tpk = cells[4].textContent;
+                    const petak = cells[5].textContent;
+                    const masuk = cells[6].textContent;
+                    const keluar = cells[7].textContent;
+                    csv.push(`${tanggal},${ket},${jenis},${tpk},${petak},${masuk},${keluar}`);
+                }
+            });
+            const blob = new Blob([csv.join("\n")], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Kartu_Stok_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+        }
+
+        function exportRincianToCSV() {
+            let csv = ["Tanggal,Keterangan,Jenis Kayu,TPK,Petak,Masuk,Keluar,Saldo"];
+            const rows = document.querySelectorAll('#rincian-table-body tr');
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 8) {
+                    const tanggal = cells[0].textContent;
+                    const ket = cells[1].textContent;
+                    const jenis = cells[2].textContent;
+                    const tpk = cells[3].textContent;
+                    const petak = cells[4].textContent;
+                    const masuk = cells[5].textContent;
+                    const keluar = cells[6].textContent;
+                    const saldo = cells[7].textContent;
+                    csv.push(`${tanggal},${ket},${jenis},${tpk},${petak},${masuk},${keluar},${saldo}`);
+                }
+            });
+            const blob = new Blob([csv.join("\n")], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Rekap_Rincian_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+        }
+
+        function exportRekapToPDF() {
+            if (!state.hasAppliedFilter) {
+                alert('Silakan terapkan filter dan tampilkan data terlebih dahulu');
+                return;
+            }
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('l', 'mm', 'a4');
+                
+                const processed = getProcessedRekapData();
+                if (!processed) return;
+
+                const { rows, totals, fDariB, fDariT, fSampaiB, fSampaiT } = processed;
+                const bulanMap = { '01': 'Januari', '02': 'Februari', '03': 'Maret', '04': 'April', '05': 'Mei', '06': 'Juni', 
+                                  '07': 'Juli', '08': 'Agustus', '09': 'September', '10': 'Oktober', '11': 'November', '12': 'Desember' };
+
+                // Title
+                doc.setFontSize(14);
+                doc.setTextColor(38, 80, 76); // #26504C
+                doc.text('RINGKASAN SALDO KAYU', doc.internal.pageSize.getWidth() / 2, 15, { align: 'center' });
+                
+                doc.setFontSize(10);
+                doc.setTextColor(100);
+                doc.text('PT. SADHANA ARIFNUSA', doc.internal.pageSize.getWidth() / 2, 20, { align: 'center' });
+                
+                doc.setFontSize(9);
+                doc.setTextColor(0);
+                doc.text(`Periode: ${bulanMap[fDariB]} ${fDariT} - ${bulanMap[fSampaiB]} ${fSampaiT}`, doc.internal.pageSize.getWidth() / 2, 26, { align: 'center' });
+                doc.text(`Tanggal Laporan: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`, doc.internal.pageSize.getWidth() / 2, 31, { align: 'center' });
+
+                // Table Data
+                const tableBody = rows.map(r => [
+                    r.jenis,
+                    r.tpk,
+                    r.petak,
+                    r.sAwalLHP.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    r.bapBerjalan.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    r.lhpBerjalan.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    r.kirimBerjalan.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    r.sBAP.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    r.sLHP.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4})
+                ]);
+
+                // Footer Row (Total)
+                const footerRow = [
+                    'TOTAL:', '', '',
+                    totals.totalSAwalLHP.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    totals.totalBapBerjalan.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    totals.totalLhpBerjalan.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    totals.totalKirimBerjalan.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    totals.totalGrandBAP.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}),
+                    totals.totalGrandLHP.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4})
+                ];
+
+                doc.autoTable({
+                    startY: 35,
+                    head: [['Jenis Kayu', 'TPK', 'Petak', 'Saldo Awal', 'BAP (M³)', 'LHP (M³)', 'Kirim (M³)', 'Saldo BAP', 'Saldo LHP']],
+                    body: tableBody,
+                    foot: [footerRow],
+                    theme: 'grid',
+                    headStyles: { fillColor: [38, 80, 76], textColor: 255, fontStyle: 'bold', halign: 'center' },
+                    columnStyles: {
+                        0: { halign: 'left' },
+                        1: { halign: 'center' },
+                        2: { halign: 'center' },
+                        3: { halign: 'right' },
+                        4: { halign: 'right' },
+                        5: { halign: 'right' },
+                        6: { halign: 'right' },
+                        7: { halign: 'right' },
+                        8: { halign: 'right' }
+                    },
+                    footStyles: { fillColor: [232, 244, 241], textColor: 0, fontStyle: 'bold', halign: 'right' },
+                    styles: { fontSize: 8, cellPadding: 2 },
+                    didParseCell: function(data) {
+                        if (data.section === 'foot' && data.column.index === 0) {
+                            data.cell.colSpan = 3;
+                            data.cell.styles.halign = 'right';
+                        }
+                    }
+                });
+
+                // Footer Info
+                const finalY = doc.lastAutoTable.finalY + 10;
+                doc.setFontSize(8);
+                doc.setTextColor(100);
+                doc.text(`Dicetak pada: ${new Date().toLocaleString('id-ID')}`, 14, finalY);
+                doc.text('Laporan ini dibuat secara otomatis oleh sistem Kartu Stok Kayu', 14, finalY + 5);
+
+                doc.save(`Ringkasan_Saldo_${new Date().toISOString().slice(0, 10)}.pdf`);
+
+            } catch (error) {
+                console.error('Error generating PDF:', error);
+                alert('Gagal membuat file PDF. Silakan coba lagi.');
+            }
+        }
+
+        function exportRincianToPDF() {
+            if (!state.hasAppliedFilter) {
+                alert('Silakan terapkan filter dan tampilkan data terlebih dahulu');
+                return;
+            }
+
+            try {
+                const processed = getProcessedRincianData();
+                if (!processed) return;
+
+                const { filtered, saldoAwal, fTFrom, fBFrom, fTTo, fBTo } = processed;
+                
+                if (filtered.length === 0 && saldoAwal === 0) {
+                     alert('Tidak ada data untuk diunduh');
+                     return;
+                }
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('l', 'mm', 'a4');
+                
+                const bulanMap = { '01': 'Januari', '02': 'Februari', '03': 'Maret', '04': 'April', '05': 'Mei', '06': 'Juni', 
+                                  '07': 'Juli', '08': 'Agustus', '09': 'September', '10': 'Oktober', '11': 'November', '12': 'Desember' };
+
+                // Title
+                doc.setFontSize(14);
+                doc.setTextColor(38, 80, 76);
+                doc.text('RINCIAN MUTASI KAYU', doc.internal.pageSize.getWidth() / 2, 15, { align: 'center' });
+                
+                doc.setFontSize(10);
+                doc.setTextColor(100);
+                doc.text('PT. SADHANA ARIFNUSA', doc.internal.pageSize.getWidth() / 2, 20, { align: 'center' });
+                
+                doc.setFontSize(9);
+                doc.setTextColor(0);
+                doc.text(`Periode: ${bulanMap[fBFrom]} ${fTFrom} - ${bulanMap[fBTo]} ${fTTo}`, doc.internal.pageSize.getWidth() / 2, 26, { align: 'center' });
+                doc.text(`Tanggal Laporan: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`, doc.internal.pageSize.getWidth() / 2, 31, { align: 'center' });
+
+                // Process Data for Table
+                const tableBody = [];
+                
+                // Saldo Awal Row
+                tableBody.push([
+                    { content: 'SALDO AWAL (Sampai Periode Sebelumnya)', colSpan: 5, styles: { halign: 'center', fontStyle: 'italic', fillColor: [243, 244, 246] } },
+                    { content: '-', styles: { halign: 'right', fillColor: [243, 244, 246] } },
+                    { content: '-', styles: { halign: 'right', fillColor: [243, 244, 246] } },
+                    { content: saldoAwal.toFixed(2), styles: { halign: 'right', fontStyle: 'bold', fillColor: [243, 244, 246] } }
+                ]);
+
+                let runningSaldo = saldoAwal;
+                let totalMasuk = 0;
+                let totalKeluar = 0;
+
+                filtered.forEach(d => {
+                    const valP = parseFloat(d.p || 0);
+                    const valM = parseFloat(d.m || 0);
+                    const ket = d.ket.toUpperCase();
+
+                    let mskHitung = 0;
+                    let klrHitung = 0;
+                    let mskTampil = 0;
+                    let klrTampil = 0;
+
+                    if (ket.includes("SALDO AWAL")) {
+                        mskTampil = valP; mskHitung = valP;
+                    } else if (ket.includes("BAP")) {
+                        mskTampil = valP;
+                    } else if (ket.includes("KIRIM")) {
+                        klrTampil = valM; klrHitung = valM;
+                    } else if (ket.includes("LHP")) {
+                        mskTampil = valP; mskHitung = valP;
+                    } else {
+                        mskTampil = valP; klrTampil = valM;
+                    }
+
+                    runningSaldo += (mskHitung - klrHitung);
+                    totalMasuk += mskHitung;
+                    totalKeluar += klrHitung;
+
+                    tableBody.push([
+                        d.tanggal,
+                        d.ket,
+                        d.jenis,
+                        d.he_lotim,
+                        d.petak,
+                        mskTampil.toFixed(2),
+                        klrTampil.toFixed(2),
+                        runningSaldo.toFixed(2)
+                    ]);
+                });
+
+                // Footer Row (Total)
+                const footerRow = [
+                    { content: 'TOTAL MUTASI FISIK:', colSpan: 5, styles: { halign: 'right', fontStyle: 'bold' } },
+                    { content: totalMasuk.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}), styles: { halign: 'right', fontStyle: 'bold' } },
+                    { content: totalKeluar.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}), styles: { halign: 'right', fontStyle: 'bold' } },
+                    { content: runningSaldo.toLocaleString('id-ID', {minimumFractionDigits: 4, maximumFractionDigits: 4}), styles: { halign: 'right', fontStyle: 'bold' } }
+                ];
+
+                doc.autoTable({
+                    startY: 35,
+                    head: [['Tanggal', 'Keterangan', 'Jenis Kayu', 'TPK', 'Petak', 'Masuk (M³)', 'Keluar (M³)', 'Saldo (M³)']],
+                    body: tableBody,
+                    foot: [footerRow],
+                    theme: 'grid',
+                    headStyles: { fillColor: [38, 80, 76], textColor: 255, fontStyle: 'bold', halign: 'center' },
+                    columnStyles: {
+                        0: { halign: 'center' },
+                        1: { halign: 'left' },
+                        2: { halign: 'left' },
+                        3: { halign: 'center' },
+                        4: { halign: 'center' },
+                        5: { halign: 'right' },
+                        6: { halign: 'right' },
+                        7: { halign: 'right' }
+                    },
+                    footStyles: { fillColor: [232, 244, 241], textColor: 0 },
+                    styles: { fontSize: 8, cellPadding: 2 }
+                });
+
+                // Footer Info
+                const finalY = doc.lastAutoTable.finalY + 10;
+                doc.setFontSize(8);
+                doc.setTextColor(100);
+                doc.text(`Dicetak pada: ${new Date().toLocaleString('id-ID')}`, 14, finalY);
+                doc.text('Laporan ini dibuat secara otomatis oleh sistem Kartu Stok Kayu', 14, finalY + 5);
+
+                doc.save(`Rincian_Mutasi_${new Date().toISOString().slice(0, 10)}.pdf`);
+
+            } catch (error) {
+                console.error('Error generating PDF:', error);
+                alert('Gagal membuat file PDF. Silakan coba lagi.');
+            }
+        }
+
+        // ===== EXPORT REKAP SALDO TO CSV =====
+        function exportRekapToCSV() {
+            if (!state.hasAppliedFilter) {
+                alert('Silakan terapkan filter dan tampilkan data terlebih dahulu');
+                return;
+            }
+
+            try {
+                const fDariB = document.getElementById("filter-dari-bulan").value;
+                const fDariT = document.getElementById("filter-dari-tahun").value;
+                const fSampaiB = document.getElementById("filter-sampai-bulan").value;
+                const fSampaiT = document.getElementById("filter-sampai-tahun").value;
+                
+                const tableBody = document.getElementById("rekap-table-body");
+                if (!tableBody || tableBody.innerHTML.trim() === '') {
+                    alert('Tidak ada data untuk diunduh');
+                    return;
+                }
+
+                const bulanMap = { '01': 'Januari', '02': 'Februari', '03': 'Maret', '04': 'April', '05': 'Mei', '06': 'Juni', 
+                                  '07': 'Juli', '08': 'Agustus', '09': 'September', '10': 'Oktober', '11': 'November', '12': 'Desember' };
+                
+                let csv = 'RINGKASAN SALDO KAYU\n';
+                csv += `Periode: ${bulanMap[fDariB]} ${fDariT} - ${bulanMap[fSampaiB]} ${fSampaiT}\n`;
+                csv += `Tanggal Laporan: ${new Date().toLocaleDateString('id-ID')}\n\n`;
+                csv += 'Jenis Kayu,TPK,Petak,Saldo Awal,BAP (M³),LHP (M³),Kirim (M³),Saldo BAP (M³),Saldo LHP (M³)\n';
+                
+                const rows = tableBody.querySelectorAll('tr');
+                rows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    const rowData = [];
+                    cells.forEach(cell => {
+                        let value = cell.textContent.trim();
+                        if (value.includes(',')) value = `"${value}"`;
+                        rowData.push(value);
+                    });
+                    csv += rowData.join(',') + '\n';
+                });
+
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', `Rekap_Saldo_${new Date().toISOString().slice(0, 10)}.csv`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                alert('File CSV berhasil diunduh!');
+            } catch (error) {
+                console.error('Error generating CSV:', error);
+                alert('Gagal membuat file CSV. Silakan coba lagi.');
+            }
+        }
+
+        // ===== EXPORT REKAP SALDO TO XLS =====
+        function exportRekapToXLS() {
+            if (!state.hasAppliedFilter) {
+                alert('Silakan terapkan filter dan tampilkan data terlebih dahulu');
+                return;
+            }
+
+            try {
+                const fDariB = document.getElementById("filter-dari-bulan").value;
+                const fDariT = document.getElementById("filter-dari-tahun").value;
+                const fSampaiB = document.getElementById("filter-sampai-bulan").value;
+                const fSampaiT = document.getElementById("filter-sampai-tahun").value;
+                
+                const tableBody = document.getElementById("rekap-table-body");
+                if (!tableBody || tableBody.innerHTML.trim() === '') {
+                    alert('Tidak ada data untuk diunduh');
+                    return;
+                }
+
+                const bulanMap = { '01': 'Januari', '02': 'Februari', '03': 'Maret', '04': 'April', '05': 'Mei', '06': 'Juni', 
+                                  '07': 'Juli', '08': 'Agustus', '09': 'September', '10': 'Oktober', '11': 'November', '12': 'Desember' };
+                
+                // Buat workbook baru dengan ExcelJS
+                const workbook = new ExcelJS.Workbook();
+                const worksheet = workbook.addWorksheet('Rekap Saldo');
+                
+                // Set column widths
+                worksheet.columns = [
+                    { header: '', key: 'col0', width: 15 },
+                    { header: '', key: 'col1', width: 12 },
+                    { header: '', key: 'col2', width: 10 },
+                    { header: '', key: 'col3', width: 12 },
+                    { header: '', key: 'col4', width: 12 },
+                    { header: '', key: 'col5', width: 12 },
+                    { header: '', key: 'col6', width: 12 },
+                    { header: '', key: 'col7', width: 14 },
+                    { header: '', key: 'col8', width: 14 }
+                ];
+
+                // Add title
+                const titleRow = worksheet.addRow(['RINGKASAN SALDO KAYU']);
+                titleRow.font = { bold: true, size: 14, color: { argb: 'FF26504C' } };
+                titleRow.alignment = { horizontal: 'center', vertical: 'center' };
+                worksheet.mergeCells('A1:I1');
+                titleRow.height = 25;
+                
+                // Add periode
+                const periodeRow = worksheet.addRow([`Periode: ${bulanMap[fDariB]} ${fDariT} - ${bulanMap[fSampaiB]} ${fSampaiT}`]);
+                periodeRow.font = { bold: true, size: 11 };
+                periodeRow.alignment = { horizontal: 'center', vertical: 'center' };
+                worksheet.mergeCells('A2:I2');
+                periodeRow.height = 20;
+                
+                // Add tanggal laporan
+                const dateRow = worksheet.addRow([`Tanggal Laporan: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`]);
+                dateRow.font = { size: 10 };
+                dateRow.alignment = { horizontal: 'center', vertical: 'center' };
+                worksheet.mergeCells('A3:I3');
+                dateRow.height = 18;
+                
+                // Add empty row
+                worksheet.addRow([]);
+                
+                // Add header row
+                const headerRow = worksheet.addRow(['Jenis Kayu', 'TPK', 'Petak', 'Saldo Awal', 'BAP (M³)', 'LHP (M³)', 'Kirim (M³)', 'Saldo BAP (M³)', 'Saldo LHP (M³)']);
+                headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+                headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF26504C' } };
+                headerRow.alignment = { horizontal: 'center', vertical: 'center', wrapText: true };
+                headerRow.height = 25;
+                
+                // Apply border to header
+                headerRow.eachCell((cell) => {
+                    cell.border = {
+                        top: { style: 'medium' },
+                        left: { style: 'thin' },
+                        bottom: { style: 'medium' },
+                        right: { style: 'thin' }
+                    };
+                });
+
+                // Add data rows with alternating colors
+                const rows = tableBody.querySelectorAll('tr');
+                let rowIndex = 0;
+                let totals = { saldoAwal: 0, bap: 0, lhp: 0, kirim: 0, saldoBap: 0, saldoLhp: 0 };
+                
+                rows.forEach((row, idx) => {
+                    const cells = row.querySelectorAll('td');
+                    const rowData = [];
+                    cells.forEach((cell, cellIndex) => {
+                        const value = cell.textContent.trim();
+                        rowData.push(value);
+                        
+                        // Sum totals for numeric columns
+                        if (cellIndex >= 3) {
+                            const numValue = parseFloat(value) || 0;
+                            if (cellIndex === 3) totals.saldoAwal += numValue;
+                            if (cellIndex === 4) totals.bap += numValue;
+                            if (cellIndex === 5) totals.lhp += numValue;
+                            if (cellIndex === 6) totals.kirim += numValue;
+                            if (cellIndex === 7) totals.saldoBap += numValue;
+                            if (cellIndex === 8) totals.saldoLhp += numValue;
+                        }
+                    });
+                    
+                    const dataRow = worksheet.addRow(rowData);
+                    const bgColor = rowIndex % 2 === 0 ? { argb: 'FFFFFFFF' } : { argb: 'FFF5F5F5' };
+                    dataRow.alignment = { horizontal: 'center', vertical: 'center' };
+                    dataRow.height = 20;
+                    
+                    // Apply styling to each cell
+                    dataRow.eachCell((cell, colNumber) => {
+                        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: bgColor };
+                        if (colNumber >= 4) {
+                            cell.alignment = { horizontal: 'right', vertical: 'center' };
+                            cell.numFmt = '#,##0.0000';
+                        }
+                        cell.border = {
+                            top: { style: 'thin' },
+                            left: { style: 'thin' },
+                            bottom: { style: 'thin' },
+                            right: { style: 'thin' }
+                        };
+                    });
+                    rowIndex++;
+                });
+
+                // Add total row
+                const totalRow = worksheet.addRow([
+                    'TOTAL:', '', '',
+                    totals.saldoAwal.toFixed(4),
+                    totals.bap.toFixed(4),
+                    totals.lhp.toFixed(4),
+                    totals.kirim.toFixed(4),
+                    totals.saldoBap.toFixed(4),
+                    totals.saldoLhp.toFixed(4)
+                ]);
+                totalRow.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+                totalRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF26504C' } };
+                totalRow.height = 22;
+                
+                // Merge first 3 columns for "TOTAL"
+                worksheet.mergeCells(`A${totalRow.number}:C${totalRow.number}`);
+                
+                totalRow.eachCell((cell, colNumber) => {
+                    // Alignment
+                    if (colNumber === 1) { // Merged cell
+                        cell.alignment = { horizontal: 'right', vertical: 'center' };
+                    } else {
+                        cell.alignment = { horizontal: 'right', vertical: 'center' };
+                    }
+                    
+                    // Borders
+                    cell.border = {
+                        top: { style: 'medium' },
+                        left: { style: 'thin' },
+                        bottom: { style: 'medium' },
+                        right: { style: 'thin' }
+                    };
+                    
+                    // Number format
+                    if (colNumber >= 4) {
+                        cell.numFmt = '#,##0.0000';
+                    }
+                });
+
+                // Write file
+                workbook.xlsx.writeBuffer().then(buffer => {
+                    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                    const link = document.createElement('a');
+                    const url = URL.createObjectURL(blob);
+                    link.href = url;
+                    link.download = `Ringkasan_Saldo_${new Date().toISOString().slice(0, 10)}.xlsx`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    alert('File Excel berhasil diunduh!');
+                });
+            } catch (error) {
+                console.error('Error generating Excel:', error);
+                alert('Gagal membuat file Excel. Silakan coba lagi.');
+            }
+        }
+
+        // ===== EXPORT RINCIAN MUTASI TO CSV =====
+        function exportRincianToCSV() {
+            if (!state.hasAppliedFilter) {
+                alert('Silakan terapkan filter dan tampilkan data terlebih dahulu');
+                return;
+            }
+
+            try {
+                const processed = getProcessedRincianData();
+                if (!processed) return;
+
+                const { filtered, saldoAwal, fTFrom, fBFrom, fTTo, fBTo } = processed;
+                
+                if (filtered.length === 0 && saldoAwal === 0) {
+                     alert('Tidak ada data untuk diunduh');
+                     return;
+                }
+                
+                const bulanMap = { '01': 'Januari', '02': 'Februari', '03': 'Maret', '04': 'April', '05': 'Mei', '06': 'Juni', 
+                                  '07': 'Juli', '08': 'Agustus', '09': 'September', '10': 'Oktober', '11': 'November', '12': 'Desember' };
+                
+                let csv = 'RINCIAN MUTASI KAYU\n';
+                csv += `Periode: ${bulanMap[fBFrom]} ${fTFrom} - ${bulanMap[fBTo]} ${fTTo}\n`;
+                csv += `Tanggal Laporan: ${new Date().toLocaleDateString('id-ID')}\n\n`;
+                csv += 'Tanggal,Keterangan,Jenis Kayu,TPK,Petak,Masuk (M³),Keluar (M³),Saldo (M³)\n';
+                
+                // Saldo Awal Row
+                csv += `,,,,,,-,${saldoAwal.toFixed(2)} (Saldo Awal)\n`;
+
+                let runningSaldo = saldoAwal;
+                
+                filtered.forEach(d => {
+                    const valP = parseFloat(d.p || 0);
+                    const valM = parseFloat(d.m || 0);
+                    const ket = d.ket.toUpperCase();
+
+                    let mskHitung = 0;
+                    let klrHitung = 0;
+                    let mskTampil = 0;
+                    let klrTampil = 0;
+
+                    if (ket.includes("SALDO AWAL")) {
+                        mskTampil = valP; mskHitung = valP;
+                    } else if (ket.includes("BAP")) {
+                        mskTampil = valP;
+                    } else if (ket.includes("KIRIM")) {
+                        klrTampil = valM; klrHitung = valM;
+                    } else if (ket.includes("LHP")) {
+                        mskTampil = valP; mskHitung = valP;
+                    } else {
+                        mskTampil = valP; klrTampil = valM;
+                    }
+
+                    runningSaldo += (mskHitung - klrHitung);
+                    
+                    let rowData = [
+                        d.tanggal,
+                        d.ket,
+                        d.jenis,
+                        d.he_lotim,
+                        d.petak,
+                        mskTampil.toFixed(2),
+                        klrTampil.toFixed(2),
+                        runningSaldo.toFixed(2)
+                    ];
+                    
+                    // Escape CSV
+                    rowData = rowData.map(v => {
+                        if (v && v.includes(',')) return `"${v}"`;
+                        return v;
+                    });
+                    
+                    csv += rowData.join(',') + '\n';
+                });
+
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', `Rekap_Rincian_${new Date().toISOString().slice(0, 10)}.csv`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                alert('File CSV berhasil diunduh!');
+            } catch (error) {
+                console.error('Error generating CSV:', error);
+                alert('Gagal membuat file CSV. Silakan coba lagi.');
+            }
+        }
+
+        // ===== EXPORT RINCIAN MUTASI TO XLS =====
+        function exportRincianToXLS() {
+            if (!state.hasAppliedFilter) {
+                alert('Silakan terapkan filter dan tampilkan data terlebih dahulu');
+                return;
+            }
+
+            try {
+                const processed = getProcessedRincianData();
+                if (!processed) return;
+
+                const { filtered, saldoAwal, fTFrom, fBFrom, fTTo, fBTo } = processed;
+                
+                if (filtered.length === 0 && saldoAwal === 0) {
+                     alert('Tidak ada data untuk diunduh');
+                     return;
+                }
+                
+                const bulanMap = { '01': 'Januari', '02': 'Februari', '03': 'Maret', '04': 'April', '05': 'Mei', '06': 'Juni', 
+                                  '07': 'Juli', '08': 'Agustus', '09': 'September', '10': 'Oktober', '11': 'November', '12': 'Desember' };
+                
+                // Buat workbook baru dengan ExcelJS
+                const workbook = new ExcelJS.Workbook();
+                const worksheet = workbook.addWorksheet('Rincian Mutasi');
+                
+                // Set column widths
+                worksheet.columns = [
+                    { header: '', key: 'col0', width: 12 },
+                    { header: '', key: 'col1', width: 15 },
+                    { header: '', key: 'col2', width: 15 },
+                    { header: '', key: 'col3', width: 12 },
+                    { header: '', key: 'col4', width: 10 },
+                    { header: '', key: 'col5', width: 12 },
+                    { header: '', key: 'col6', width: 12 },
+                    { header: '', key: 'col7', width: 12 }
+                ];
+
+                // Add title
+                const titleRow = worksheet.addRow(['RINCIAN MUTASI KAYU']);
+                titleRow.font = { bold: true, size: 14, color: { argb: 'FF26504C' } };
+                titleRow.alignment = { horizontal: 'center', vertical: 'center' };
+                worksheet.mergeCells('A1:H1');
+                titleRow.height = 25;
+                
+                // Add periode
+                const periodeRow = worksheet.addRow([`Periode: ${bulanMap[fBFrom]} ${fTFrom} - ${bulanMap[fBTo]} ${fTTo}`]);
+                periodeRow.font = { bold: true, size: 11 };
+                periodeRow.alignment = { horizontal: 'center', vertical: 'center' };
+                worksheet.mergeCells('A2:H2');
+                periodeRow.height = 20;
+                
+                // Add tanggal laporan
+                const dateRow = worksheet.addRow([`Tanggal Laporan: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`]);
+                dateRow.font = { size: 10 };
+                dateRow.alignment = { horizontal: 'center', vertical: 'center' };
+                worksheet.mergeCells('A3:H3');
+                dateRow.height = 18;
+                
+                // Add empty row
+                worksheet.addRow([]);
+                
+                // Add header row
+                const headerRow = worksheet.addRow(['Tanggal', 'Keterangan', 'Jenis Kayu', 'TPK', 'Petak', 'Masuk (M³)', 'Keluar (M³)', 'Saldo (M³)']);
+                headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+                headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF26504C' } };
+                headerRow.alignment = { horizontal: 'center', vertical: 'center', wrapText: true };
+                headerRow.height = 25;
+                
+                // Apply border to header
+                headerRow.eachCell((cell) => {
+                    cell.border = {
+                        top: { style: 'medium' },
+                        left: { style: 'thin' },
+                        bottom: { style: 'medium' },
+                        right: { style: 'thin' }
+                    };
+                });
+
+                // Add Saldo Awal Row
+                const saldoRow = worksheet.addRow([
+                    '', '', '', '', 'SALDO AWAL',
+                    '-', '-',
+                    saldoAwal.toFixed(4)
+                ]);
+                saldoRow.font = { italic: true };
+                saldoRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3F4F6' } };
+                saldoRow.getCell(5).alignment = { horizontal: 'center' };
+                saldoRow.getCell(6).alignment = { horizontal: 'right' };
+                saldoRow.getCell(7).alignment = { horizontal: 'right' };
+                saldoRow.getCell(8).alignment = { horizontal: 'right', font: { bold: true } };
+
+                // Add data rows
+                let rowIndex = 0;
+                let runningSaldo = saldoAwal;
+                let totalMasuk = 0;
+                let totalKeluar = 0;
+                
+                filtered.forEach(d => {
+                    const valP = parseFloat(d.p || 0);
+                    const valM = parseFloat(d.m || 0);
+                    const ket = d.ket.toUpperCase();
+
+                    let mskHitung = 0;
+                    let klrHitung = 0;
+                    let mskTampil = 0;
+                    let klrTampil = 0;
+
+                    if (ket.includes("SALDO AWAL")) {
+                        mskTampil = valP; mskHitung = valP;
+                    } else if (ket.includes("BAP")) {
+                        mskTampil = valP;
+                    } else if (ket.includes("KIRIM")) {
+                        klrTampil = valM; klrHitung = valM;
+                    } else if (ket.includes("LHP")) {
+                        mskTampil = valP; mskHitung = valP;
+                    } else {
+                        mskTampil = valP; klrTampil = valM;
+                    }
+
+                    runningSaldo += (mskHitung - klrHitung);
+                    totalMasuk += mskHitung;
+                    totalKeluar += klrHitung;
+
+                    const rowData = [
+                        d.tanggal,
+                        d.ket,
+                        d.jenis,
+                        d.he_lotim,
+                        d.petak,
+                        mskTampil.toFixed(4),
+                        klrTampil.toFixed(4),
+                        runningSaldo.toFixed(4)
+                    ];
+                    
+                    const dataRow = worksheet.addRow(rowData);
+                    const bgColor = rowIndex % 2 === 0 ? { argb: 'FFFFFFFF' } : { argb: 'FFF5F5F5' };
+                    dataRow.alignment = { horizontal: 'center', vertical: 'center' };
+                    dataRow.height = 20;
+                    
+                    // Apply styling
+                    dataRow.eachCell((cell, colNumber) => {
+                        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: bgColor };
+                        if (colNumber >= 6) {
+                            cell.alignment = { horizontal: 'right', vertical: 'center' };
+                            cell.numFmt = '#,##0.0000';
+                        }
+                        cell.border = {
+                            top: { style: 'thin' },
+                            left: { style: 'thin' },
+                            bottom: { style: 'thin' },
+                            right: { style: 'thin' }
+                        };
+                    });
+                    rowIndex++;
+                });
+
+                // Add total row
+                const totalRow = worksheet.addRow([
+                    '', '', '', '', 'TOTAL',
+                    totalMasuk.toFixed(4),
+                    totalKeluar.toFixed(4),
+                    runningSaldo.toFixed(4)
+                ]);
+                totalRow.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+                totalRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF26504C' } };
+                totalRow.height = 22;
+                totalRow.eachCell((cell, colNumber) => {
+                    cell.alignment = { horizontal: colNumber <= 5 ? 'left' : 'right', vertical: 'center' };
+                    cell.border = {
+                        top: { style: 'medium' },
+                        left: { style: 'thin' },
+                        bottom: { style: 'medium' },
+                        right: { style: 'thin' }
+                    };
+                    if (colNumber >= 6) {
+                        cell.numFmt = '#,##0.0000';
+                    }
+                });
+
+                // Write file
+                workbook.xlsx.writeBuffer().then(buffer => {
+                    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                    const link = document.createElement('a');
+                    const url = URL.createObjectURL(blob);
+                    link.href = url;
+                    link.download = `Rincian_Mutasi_${new Date().toISOString().slice(0, 10)}.xlsx`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    alert('File Excel berhasil diunduh!');
+                });
+            } catch (error) {
+                console.error('Error generating Excel:', error);
+                alert('Gagal membuat file Excel. Silakan coba lagi.');
+            }
+        }
+    </script>
+</body>
+
+</html>
